@@ -1,5 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -63,10 +66,6 @@ button {
 			<div class="form-group">
 				<label for="name">이름</label> <input type="text" id="name"
 					name="name" placeholder="이름을 입력해주세요" required>
-			</div>
-			<div class="form-group">
-				<label for="coin">등록코인</label> <input type="number" id="coin"
-					name="coin" placeholder="숫자만입력" required>
 			</div>
 			<div class="btn-area">
 			<a href="/member/memberList" class="btn btn-cancel">회원리스트</a>

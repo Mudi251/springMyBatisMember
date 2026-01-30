@@ -7,7 +7,7 @@
 		<result property="no" column="no" />
 		<result property="id" column="id" />
 		<result property="pw" column="pw" />
-		<result property="name" column="=name" />
+		<result property="name" column="name" />
 		<result property="regDate" column="regdate" />
 		<result property="modDate" column="moddate" />
 		<collection property="authList" resultMap="authMap"> 
@@ -21,10 +21,10 @@
 
 	<!-- 부모 객체와 관계 객체를 작성하는 데 필요한 모든 레코드를 검색하도록 외부 조인을 사용한 SQL을 정의한다. -->
 	<select id="read" resultMap="memberMap">
-		SELECT m.no, m.id, m.pw, m.name, m.regdate, m.upddate, a.auth
+		SELECT m.no, m.id, m.pw, m.name, m.regdate, m.moddate, a.auth
 		FROM mybatisMember m INNER JOIN mybatismemberAuth a ON
 		m.no = a.no
-		WHERE mem.no = #{no}
+		WHERE m.no = #{no}
 	</select>
 
 	<select id="list" resultType="Member">
@@ -33,7 +33,7 @@
 
 	<update id="update">
 		UPDATE mybatisMember
-		SET name =#{Name}
+		SET name =#{name}
 		WHERE no = #{no}
 	</update>
 
@@ -43,7 +43,7 @@
 	</delete>
 
 	<delete id="deleteAuth">
-		DELETE FROM mybatisMember_auth
+		DELETE FROM mybatisMemberAuth
 		WHERE no = #{no}
 	</delete>
 
