@@ -1,8 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
-<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%> 
 <!DOCTYPE html>
 <html>
 <head>
@@ -11,15 +10,15 @@
 <style>
 :root {
 	--t1-red: #E2012D;
-	--t1-black: #ffffff;
-	--t1-gray: #f6f6f6;
-	--t1-gold: #8b6b3e;
+	--t1-black: #0f0f0f;
+	--t1-gray: #1a1a1a;
+	--t1-gold: #C69C6D;
 }
 
 body {
-	background-color: #fafafa;
+	background-color: var(--t1-black);
 	font-family: 'Pretendard', sans-serif;
-	color: #222;
+	color: #ffffff;
 	margin: 0;
 	padding: 50px 0;
 }
@@ -27,18 +26,18 @@ body {
 .detail-container {
 	max-width: 800px;
 	margin: 0 auto;
-	background: #ffffff;
+	background: var(--t1-gray);
 	border: 2px solid var(--t1-red);
 	border-radius: 15px;
-	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+	box-shadow: 0 0 30px rgba(226, 1, 45, 0.2);
 	overflow: hidden;
 }
 
 /* 상단 헤더 영역 */
 .detail-header {
-	background: #ffffff;
+	background: #222;
 	padding: 30px;
-	border-bottom: 1px solid #e5e5e5;
+	border-bottom: 1px solid #333;
 }
 
 .detail-header .post-no {
@@ -51,15 +50,14 @@ body {
 
 .detail-header h1 {
 	margin: 0;
-	font-size: 1.9rem;
+	font-size: 1.8rem;
 	letter-spacing: -1px;
-	color: #111;
 }
 
 .post-info {
 	margin-top: 15px;
 	font-size: 0.9rem;
-	color: #666;
+	color: #888;
 	display: flex;
 	gap: 20px;
 }
@@ -73,19 +71,17 @@ body {
 	padding: 40px 30px;
 	min-height: 300px;
 	line-height: 1.8;
-	font-size: 1.05rem;
-	white-space: pre-wrap;
-	border-bottom: 1px solid #e5e5e5;
-	background: #ffffff;
+	font-size: 1.1rem;
+	white-space: pre-wrap; /* 줄바꿈 유지 */
+	border-bottom: 1px solid #333;
 }
 
 /* 하단 버튼 영역 */
 .btn-area {
 	padding: 20px 30px;
-	background: #fafafa;
+	background: #151515;
 	display: flex;
 	justify-content: space-between;
-	align-items: center;
 }
 
 .btn {
@@ -93,19 +89,19 @@ body {
 	font-weight: bold;
 	border-radius: 5px;
 	text-decoration: none;
-	transition: 0.25s;
+	transition: 0.3s;
 	cursor: pointer;
 	border: none;
 	font-size: 0.9rem;
 }
 
 .btn-list {
-	background: #e0e0e0;
-	color: #222;
+	background: #333;
+	color: #fff;
 }
 
 .btn-list:hover {
-	background: #d5d5d5;
+	background: #444;
 }
 
 .btn-group {
@@ -115,11 +111,7 @@ body {
 
 .btn-edit {
 	background: var(--t1-gold);
-	color: #fff;
-}
-
-.btn-edit:hover {
-	background: #75572f;
+	color: #000;
 }
 
 .btn-delete {
@@ -127,13 +119,9 @@ body {
 	color: #fff;
 }
 
-.btn-delete:hover {
-	background: #c50026;
-}
-
 .btn:hover {
 	transform: translateY(-2px);
-	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+	opacity: 0.9;
 }
 
 /* 데코레이션 */
@@ -141,8 +129,8 @@ body {
 	padding: 15px;
 	text-align: center;
 	font-size: 0.75rem;
-	color: #999;
-	background: #fafafa;
+	color: #444;
+	background: #0f0f0f;
 }
 </style>
 </head>
@@ -157,38 +145,42 @@ body {
 							value="${member.regDate}" pattern="yyyy.MM.dd HH:mm" /></b></span>
 			</div>
 		</div>
-	<div class="btn-area">
-            <form:form modelAttribute="member">
-                <form:select path="authList[0].auth" disabled="true">
-                    <form:option value="" label="=== 선택해 주세요 ===" />
-                    <form:option value="ROLE_USER" label="사용자" />
-                    <form:option value="ROLE_MEMBER" label="회원" />
-                    <form:option value="ROLE_ADMIN" label="관리자" />
-                </form:select>
-                <form:select path="authList[1].auth" disabled="true">
-                    <form:option value="" label="=== 선택해 주세요 ===" />
-                    <form:option value="ROLE_USER" label="사용자" />
-                    <form:option value="ROLE_MEMBER" label="회원" />
-                    <form:option value="ROLE_ADMIN" label="관리자" />
-                </form:select>
-                <form:select path="authList[2].auth" disabled="true">
-                    <form:option value="" label="=== 선택해 주세요 ===" />
-                    <form:option value="ROLE_USER" label="사용자" />
-                    <form:option value="ROLE_MEMBER" label="회원" />
-                    <form:option value="ROLE_ADMIN" label="관리자" />
-                </form:select>
-            </form:form>
-        </div>
-		
-		<div class="btn-area">
-			<a href="/member/memberList" class="btn btn-list">게시판 리스트</a>
 
+		<div class="btn-area">
+			<form:form modelAttribute="member">
+				<form:select path="authList[0].auth" disabled="true">
+					<form:option value="" label="=== 선택해 주세요 ===" />
+					<form:option value="ROLE_USER" label="사용자" />
+					<form:option value="ROLE_MEMBER" label="회원" />
+					<form:option value="ROLE_ADMIN" label="관리자" />
+				</form:select>
+				<form:select path="authList[1].auth" disabled="true">
+					<form:option value="" label="=== 선택해 주세요 ===" />
+					<form:option value="ROLE_USER" label="사용자" />
+					<form:option value="ROLE_MEMBER" label="회원" />
+					<form:option value="ROLE_ADMIN" label="관리자" />
+				</form:select>
+				<form:select path="authList[2].auth" disabled="true">
+					<form:option value="" label="=== 선택해 주세요 ===" />
+					<form:option value="ROLE_USER" label="사용자" />
+					<form:option value="ROLE_MEMBER" label="회원" />
+					<form:option value="ROLE_ADMIN" label="관리자" />
+				</form:select>
+			</form:form>
+		</div>
+
+		<div class="btn-area">
+			<a href="/member/memberList" class="btn btn-list">회원리스트</a>
 			<div class="btn-group">
 				<a href="/member/updateForm?no=${member.no}" class="btn btn-edit">수정하기</a>
 				<a href="/member/delete?no=${member.no}" class="btn btn-delete"
 					onclick="return confirm('정말 삭제하시겠습니까?')">삭제하기</a>
 			</div>
 		</div>
+
+		<div class="footer-deco">[ DATA ARCHIVE: T1 COMMUNITY SECURE
+			TERMINAL ]</div>
 	</div>
+
 </body>
 </html>

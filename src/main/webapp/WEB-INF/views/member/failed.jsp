@@ -1,62 +1,106 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
-<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
-<title>게시글 처리 결과</title>
+<title>T1 Community | Write</title>
 <style>
-/* 기존 스타일 유지 */
-.container {
-	width: 500px;
-	margin: 20px auto;
-	text-align: center; /* 텍스트 중앙 정렬 추가 */
+/* T1 Official Theme */
+:root {
+	--t1-red: #E2012D;
+	--t1-black: #0f0f0f;
+	--t1-gray: #1a1a1a;
+	--t1-gold: #C69C6D;
 }
 
-.btn-area {
-	margin-top: 30px;
+body {
+	background-color: var(--t1-black);
+	font-family: 'Pretendard', sans-serif;
+	color: #ffffff;
 	display: flex;
 	justify-content: center;
-	gap: 10px; /* 버튼 사이 간격 */
+	align-items: center;
+	min-height: 100vh;
+	margin: 0;
 }
 
-/* 버튼 공통 스타일 */
+.write-container {
+	width: 100%;
+	max-width: 700px;
+	background: var(--t1-gray);
+	padding: 40px;
+	border-radius: 15px;
+	border: 2px solid var(--t1-red);
+	box-shadow: 0 0 30px rgba(226, 1, 45, 0.2);
+}
+
+.header {
+	text-align: center;
+	margin-bottom: 40px;
+}
+
+.header h1 {
+	font-size: 2rem;
+	font-weight: 900;
+	letter-spacing: -1px;
+}
+
+.header span {
+	color: var(--t1-red);
+}
+/* Buttons */
+.btn-area {
+	display: flex;
+	gap: 15px;
+	margin-top: 30px;
+}
+
 .btn {
-	padding: 10px 20px;
-	cursor: pointer;
-	color: white;
+	flex: 1;
+	padding: 15px;
+	font-size: 1rem;
+	font-weight: bold;
 	border: none;
-	border-radius: 4px;
-	text-decoration: none; /* 링크 밑줄 제거 */
-	font-size: 14px;
-	display: inline-block;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: 0.3s;
+	text-transform: uppercase;
 }
 
-.btn-primary {
-	background-color: #007bff;
-} /* 작성하러 가기 */
-.btn-secondary {
-	background-color: #6c757d;
-} /* 목록으로/취소 */
-.btn:hover {
-	opacity: 0.9;
+.btn-submit {
+	background: var(--t1-red);
+	color: #fff;
+}
+
+.btn-submit:hover {
+	background: #ff1a4a;
+	transform: translateY(-3px);
+	box-shadow: 0 5px 15px rgba(226, 1, 45, 0.5);
+}
+
+.btn-cancel {
+	background: #333;
+	color: #bbb;
+}
+
+.btn-cancel:hover {
+	background: #444;
+	color: #fff;
 }
 </style>
 </head>
 <body>
 
-	<div class="container">
-		<h2>게시글 입력실패</h2>
-		<p>작성하신 글이 등록되지 않았습니다..</p>
-
+	<div class="write-container">
+		<div class="header">
+			<h1>${message}</h1>
+		</div>
 		<div class="btn-area">
-			<a href="/member/insertForm" class="btn btn-primary">회원가입</a> <a
-				href="/member/memberList" class="btn btn-secondary">회원리스트</a>
+			<a href="/member/insertForm"><button class="btn">회원가입</button></a>
+			<a href="/member/memberList"><button class="btn">회원리스트</button></a>
 		</div>
 	</div>
-
 </body>
 </html>

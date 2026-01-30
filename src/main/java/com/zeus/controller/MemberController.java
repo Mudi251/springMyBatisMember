@@ -61,7 +61,7 @@ public class MemberController {
 		try {
 			Member member = memberService.read(m);
 			if (member == null) {
-				model.addAttribute("message", "%s 님의 상세정보가 없습니다.".formatted(member.getNo()));
+				model.addAttribute("message", "%s 님의 상세정보가 없습니다.".formatted(member.getName()));
 				return "member/failed";
 			}
 			model.addAttribute("member", member);
@@ -102,37 +102,36 @@ public class MemberController {
 		model.addAttribute("message", "%s 님의 정보가 수정이 되지 않았습니다.".formatted(m.getName()));
 		return "member/failed";
 	}
-/*
+
 	@GetMapping("/delete")
-	public String boardDelete(Board board, Model model) {
-		log.info("boardDelete board =" + board.toString());
+	public String memberDelete(Member member, Model model) {
+		log.info("memberDelete member =" + member.toString());
 		try {
-			int count = boardService.remove(board);
+			int count = memberService.delete(member);
 			if (count > 0) {
-				model.addAttribute("message", "%s 님의 정보가 삭제되었습니다.".formatted(board.getWriter()));
-				return "board/success";
+				model.addAttribute("message", "%d 님의 회원탈퇴".formatted(member.getName()));
+				return "member/success";
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		model.addAttribute("message", "%s 님의 정보가 삭제실패되었습니다.".formatted(board.getWriter()));
+		model.addAttribute("message", "%s 님의 회원탈퇴실패.".formatted(member.getName()));
 
-		return "board/failed";
+		return "member/failed";
 	}
 
-	
 
 	@GetMapping("/search")
-	public String boardSearch(String searchType, String keyword, Model model) {
-		log.info("boardSearch board=" + searchType.toString() + keyword.toString());
+	public String memberSearch(Member member, Model model) {
+		log.info("memberSearch member=" + member.toString());
 		try {
-			List<Board> boardList = boardService.search(searchType, keyword);
-			model.addAttribute("boardList", boardList);
+			List<Member> memberList = memberService.search(member);
+			model.addAttribute("memberList", memberList);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		return "board/boardList";
-	}
+		return "member/memberList";
+	}	
 }
-*/
-}
+
+
