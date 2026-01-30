@@ -3,8 +3,8 @@
 <mapper namespace="com.zeus.mapper.MemberMapper">
 	<!-- 외부 조인을 사용하여 얻은 검색 결과에 대한 매핑을 정의한다. -->
 	<resultMap type="Member" id="memberMap">
-		<id property="userNo" column="no" />   <!-- 자바로 할 때 userNo로 맞춰줘 -->
-		<result property="No" column="no" />
+		<id property="no" column="no" />   <!-- 자바로 할 때 userNo로 맞춰줘 -->
+		<result property="no" column="no" />
 		<result property="id" column="id" />
 		<result property="pw" column="pw" />
 		<result property="name" column="=name" />
@@ -33,7 +33,7 @@
 
 	<update id="update">
 		UPDATE mybatisMember
-		SET name =#{userName}
+		SET name =#{Name}
 		WHERE no = #{no}
 	</update>
 
@@ -50,16 +50,16 @@
 	<!-- 데이터베이스에서 기본키를 인수로 전달한 자바빈의 프로퍼티를 통해 취득한다. -->
 	<!-- <insert id="create" useGeneratedKeys="true" keyProperty="userNo"> -->
 	<insert id="create" parameterType="Member">
-		<selectKey keyProperty="userNo" resultType="int"
+		<selectKey keyProperty="no" resultType="int"
 			order="BEFORE">
 			select mybatisMember_seq.NEXTVAL FROM DUAL <!-- 듀얼테이블에서 userNo를 keyProperty에 저장 뒤에서 쓰기 위해서 -->
 		</selectKey>
 		INSERT INTO mybatisMember(no, id, pw, name)
-		VALUES(#{userNo}, #{id}, #{pw}, #{name})
+		VALUES(#{no}, #{id}, #{pw}, #{name})
 	</insert>
 
 	<insert id="createAuth">
 		INSERT INTO mybatisMemberAuth(no, auth)
-		VALUES(#{userNo}, #{auth})
+		VALUES(#{no}, #{auth})
 	</insert>
 </mapper>
